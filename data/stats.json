@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-01T07:02",
+ "updated": "2026-12-01T10:12",
  "agency": {
-  "views": 53865687,
-  "interactions": 1145250,
-  "likes": 1014052,
+  "views": 53885977,
+  "interactions": 1145434,
+  "likes": 1014231,
   "new_followers": 67653,
   "videos": 1500,
   "platforms": [
@@ -21,7 +21,7 @@
    },
    {
     "name": "YouTube",
-    "views": 3102073
+    "views": 3122363
    }
   ],
   "months": [
@@ -72,7 +72,7 @@
    },
    {
     "label": "ΝΟΕ",
-    "views": 5309242,
+    "views": 5329532,
     "partial": false
    },
    {
@@ -91,7 +91,7 @@
    "logo": "media/logos/04_local_street_bbq.webp",
    "clip": "media/clips/local_street_bbq.mp4",
    "poster": "media/posters/local_street_bbq.webp",
-   "views": 21267847,
+   "views": 21590835,
    "case": true,
    "top": {
     "title": "Πόσα κιλά κρέας σηκώνουν τα κάρβουνα"
@@ -104,7 +104,7 @@
    "logo": "media/logos/09_konstandopoulos_project.webp",
    "clip": "media/clips/konstandopoulos_project_workshop.mp4",
    "poster": "media/posters/konstandopoulos_project_workshop.webp",
-   "views": 12029144,
+   "views": 12320980,
    "case": true,
    "top": {
     "title": "Custom Audio για Τράκτορες"
@@ -117,7 +117,7 @@
    "logo": "media/logos/06_big_jaws.webp",
    "clip": "media/clips/big_jaws.mp4",
    "poster": "media/posters/big_jaws.webp",
-   "views": 3644147,
+   "views": 3827866,
    "case": true,
    "top": {
     "title": "Έλα πιο κοντά να δεις το χρυσό κοτόπουλο μας"
@@ -130,7 +130,7 @@
    "logo": "media/logos/05_auto_power_ploumistos.webp",
    "clip": "media/clips/autopower_ploumistos.mp4",
    "poster": "media/posters/autopower_ploumistos.webp",
-   "views": 1761478,
+   "views": 1893214,
    "case": true,
    "top": {
     "title": "Καθαρισμός Μπεκ"
@@ -143,23 +143,10 @@
    "logo": "media/logos/17_dash.webp",
    "clip": "media/clips/dash_express.mp4",
    "poster": "media/posters/dash_express.webp",
-   "views": 1338810,
+   "views": 1596652,
    "case": true,
    "top": {
     "title": "Στέλνεις ελαιόλαδο ή ρούχα στα παιδιά σου που…"
-   }
-  },
-  {
-   "id": "ellinikon",
-   "name": "Ζαχαροπλαστείο Ελληνικόν",
-   "category": "Ζαχαροπλαστείο",
-   "logo": "media/logos/01_ellinikon.webp",
-   "clip": "media/clips/ellinikon.mp4",
-   "poster": "media/posters/ellinikon.webp",
-   "views": 1254282,
-   "case": true,
-   "top": {
-    "title": "Αναρωτιέσαι τί χτυπάω εδώ.."
    }
   },
   {
@@ -169,10 +156,23 @@
    "logo": "media/logos/10_moustakas_grill_house.webp",
    "clip": "media/clips/moustakas_grill.mp4",
    "poster": "media/posters/moustakas_grill.webp",
-   "views": 1227262,
+   "views": 1324987,
    "case": true,
    "top": {
     "title": "Το κρέας που δεν προλαβαίνει να κρυώσει"
+   }
+  },
+  {
+   "id": "ellinikon",
+   "name": "Ζαχαροπλαστείο Ελληνικόν",
+   "category": "Ζαχαροπλαστείο",
+   "logo": "media/logos/01_ellinikon.webp",
+   "clip": "media/clips/ellinikon.mp4",
+   "poster": "media/posters/ellinikon.webp",
+   "views": 1303843,
+   "case": true,
+   "top": {
+    "title": "Αναρωτιέσαι τί χτυπάω εδώ.."
    }
   },
   {
@@ -182,11 +182,19 @@
    "logo": "media/logos/07_me_to_xeri.webp",
    "clip": "media/clips/me_to_xeri.mp4",
    "poster": "media/posters/me_to_xeri.webp",
-   "views": 1077481,
+   "views": 1171291,
    "case": true,
    "top": {
     "title": "Ρεμπέτικο και σούβλα"
    }
+  },
+  {
+   "id": "caraudiotech",
+   "name": "CarAudioTech",
+   "category": "Αυτοκίνητο",
+   "logo": "media/logos/16_caraudiotech.webp",
+   "views": 861618,
+   "case": true
   },
   {
    "id": "strofi_stin_apolafsi",
@@ -195,19 +203,11 @@
    "logo": "media/logos/23_strofi_stin_apolafsi.webp",
    "clip": "media/clips/strofi_stin_apolafsi.mp4",
    "poster": "media/posters/strofi_stin_apolafsi.webp",
-   "views": 695487,
+   "views": 697234,
    "case": true,
    "top": {
     "title": "Σκεπαστή με κοντοσούβλη"
    }
-  },
-  {
-   "id": "caraudiotech",
-   "name": "CarAudioTech",
-   "category": "Αυτοκίνητο",
-   "logo": "media/logos/16_caraudiotech.webp",
-   "views": 545264,
-   "case": true
   },
   {
    "id": "kogias",
@@ -216,7 +216,7 @@
    "logo": "media/logos/12_souvlakopoleio.webp",
    "clip": "media/clips/kogias.mp4",
    "poster": "media/posters/kogias.webp",
-   "views": 327639,
+   "views": 361248,
    "case": true,
    "top": {
     "title": "Καρβελάκι γεμιστό που θα σου τρέξουν τα σάλια"
@@ -239,7 +239,7 @@
    "logo": "media/logos/13_kalamidas_elastrak.webp",
    "clip": "media/clips/kalamidas_tyres.mp4",
    "poster": "media/posters/kalamidas_tyres.webp",
-   "views": 239060,
+   "views": 239338,
    "case": true,
    "top": {
     "title": "Αλλαγή ελαστικών Βόλος"
@@ -252,7 +252,7 @@
    "logo": "media/logos/15_alter_ego.webp",
    "clip": "media/clips/alter_ego.mp4",
    "poster": "media/posters/alter_ego.webp",
-   "views": 150389,
+   "views": 151652,
    "case": true,
    "top": {
     "title": "Alter Ego Βόλος"
@@ -265,7 +265,7 @@
    "logo": "media/logos/02_dr_giaslakiotis.webp",
    "clip": "media/clips/giaslakiotis.mp4",
    "poster": "media/posters/giaslakiotis.webp",
-   "views": 120503,
+   "views": 139710,
    "case": true,
    "top": {
     "title": "1 Minute with Doctor Γιασλακιώτης"
@@ -278,8 +278,11 @@
    "logo": "media/logos/24_tis_manoulas_sou.webp",
    "clip": "media/clips/manulas.mp4",
    "poster": "media/posters/manulas.webp",
-   "views": 9936,
-   "case": false
+   "views": 51656,
+   "case": true,
+   "top": {
+    "title": "\"Της μανούλας σου\""
+   }
   },
   {
    "id": "dermaclinic_volos",
@@ -288,8 +291,11 @@
    "logo": "media/logos/11_dermaclinic.webp",
    "clip": "media/clips/dermaclinic_volos.mp4",
    "poster": "media/posters/dermaclinic_volos.webp",
-   "views": 6209,
-   "case": false
+   "views": 36968,
+   "case": true,
+   "top": {
+    "title": "Πανάδες και DIY λύσεις"
+   }
   }
  ],
  "logos": [
@@ -298,11 +304,11 @@
   "media/logos/06_big_jaws.webp",
   "media/logos/05_auto_power_ploumistos.webp",
   "media/logos/17_dash.webp",
-  "media/logos/01_ellinikon.webp",
   "media/logos/10_moustakas_grill_house.webp",
+  "media/logos/01_ellinikon.webp",
   "media/logos/07_me_to_xeri.webp",
-  "media/logos/23_strofi_stin_apolafsi.webp",
   "media/logos/16_caraudiotech.webp",
+  "media/logos/23_strofi_stin_apolafsi.webp",
   "media/logos/12_souvlakopoleio.webp",
   "media/logos/19_pelion_buggy.webp",
   "media/logos/13_kalamidas_elastrak.webp",
