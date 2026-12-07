@@ -388,3 +388,34 @@ dialog .close{position:absolute;top:-46px;right:0;width:38px;height:38px;border-
   *{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+
+/* ---- APP (εφαρμογή πελατών) ---- */
+.app{position:relative;overflow:hidden}
+.app-in{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.app .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.app-list{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:14px}
+.app-list li{display:flex;gap:14px;align-items:flex-start}
+.app-list b{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:rgba(226,28,240,.1);border:1px solid rgba(226,28,240,.3)}
+.app-list strong{display:block;font-size:17px;margin-bottom:2px}.app-list span{color:var(--mut);font-size:15.5px}
+.app-cta .btn{font-size:17px}.app-cta .muted{font-size:13.5px;margin-top:12px}
+.app-phone{position:relative;display:grid;place-items:center;min-height:560px}
+.app-phone::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(226,28,240,.45),rgba(139,61,255,.2) 45%,transparent 70%);filter:blur(30px);animation:breathe 9s ease-in-out infinite}
+.phone{position:relative;width:270px;height:550px;border-radius:44px;padding:12px;background:linear-gradient(160deg,#2a2033,#0c0811);box-shadow:0 40px 90px -30px rgba(226,28,240,.6),inset 0 0 0 1.5px rgba(255,255,255,.12);animation:float 7s ease-in-out infinite}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#000;z-index:2}
+.scr{height:100%;border-radius:34px;overflow:hidden;background:radial-gradient(120% 60% at 0 0,rgba(226,28,240,.28),transparent 60%),#07050b;padding:50px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.p-logo{width:110px;height:auto;margin:0 auto 2px;display:block}
+.p-hi{font-weight:800;font-size:19px;letter-spacing:-.02em;margin:2px 2px 2px}
+.p-card{display:flex;gap:12px;align-items:center;background:rgba(20,14,29,.85);border:1px solid var(--line);border-radius:18px;padding:12px}
+.p-card b{display:block;font-size:13.5px}.p-card span{display:block;font-size:11.5px;color:var(--mut)}
+.p-card i{font-style:normal;flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--grad);font-size:17px}
+.p-ring svg{width:64px;height:64px;transform:rotate(-90deg);flex:none}.p-ring b{font-size:22px;font-weight:900}
+.p-val{filter:drop-shadow(0 0 6px rgba(226,28,240,.7))}
+.p-note{border-color:rgba(226,28,240,.45)}
+.p-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.p-tiles div{background:rgba(20,14,29,.85);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.p-tiles b{display:block;font-size:20px;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.p-tiles span{font-size:11px;color:var(--mut)}
+.p-push{position:absolute;top:70px;right:-10px;width:250px;display:flex;gap:10px;align-items:center;padding:11px 13px;border-radius:18px;background:rgba(40,32,52,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px -15px rgba(0,0,0,.8);animation:pushin 7s ease-in-out infinite}
+.p-push img{border-radius:9px;flex:none}.p-push b{display:block;font-size:13px}.p-push span{display:block;font-size:11.5px;color:#cdbfd8}
+@keyframes pushin{0%,8%{opacity:0;transform:translateY(-16px) scale(.96)}16%,72%{opacity:1;transform:none}82%,100%{opacity:0;transform:translateY(-10px)}}
+@media (max-width:900px){.app-in{grid-template-columns:1fr;gap:30px}.app-phone{min-height:520px}.p-push{right:50%;transform:translateX(50%);top:40px}
+ @keyframes pushin{0%,8%{opacity:0;transform:translate(50%,-16px)}16%,72%{opacity:1;transform:translate(50%,0)}82%,100%{opacity:0;transform:translate(50%,-10px)}}}
+@media (prefers-reduced-motion:reduce){.phone,.p-push,.app-phone::before{animation:none}.p-push{opacity:1}}
