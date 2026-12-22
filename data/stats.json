@@ -1,87 +1,87 @@
 {
- "updated": "2026-12-21T07:01",
+ "updated": "2026-12-22T07:02",
  "agency": {
-  "views": 58843998,
-  "interactions": 1218875,
-  "likes": 1079150,
-  "new_followers": 75498,
+  "views": 59185655,
+  "interactions": 1223306,
+  "likes": 1083032,
+  "new_followers": 75854,
   "videos": 1500,
   "platforms": [
    {
     "name": "TikTok",
-    "views": 27848332
+    "views": 27934207
    },
    {
     "name": "Facebook",
-    "views": 14344391
+    "views": 14412853
    },
    {
     "name": "Instagram",
-    "views": 13129999
+    "views": 13281552
    },
    {
     "name": "YouTube",
-    "views": 3521276
+    "views": 3557043
    }
   ],
   "months": [
    {
     "label": "ΦΕΒ",
-    "views": 2595442,
+    "views": 2595444,
     "partial": false
    },
    {
     "label": "ΜΑΡ",
-    "views": 4512774,
+    "views": 4512812,
     "partial": false
    },
    {
     "label": "ΑΠΡ",
-    "views": 4536879,
+    "views": 4536924,
     "partial": false
    },
    {
     "label": "ΜΑΪ",
-    "views": 4812363,
+    "views": 4812438,
     "partial": false
    },
    {
     "label": "ΙΟΥΝ",
-    "views": 6240856,
+    "views": 6240897,
     "partial": false
    },
    {
     "label": "ΙΟΥΛ",
-    "views": 6492927,
+    "views": 6493131,
     "partial": false
    },
    {
     "label": "ΑΥΓ",
-    "views": 6770390,
+    "views": 6770702,
     "partial": false
    },
    {
     "label": "ΣΕΠ",
-    "views": 3995026,
+    "views": 3996067,
     "partial": false
    },
    {
     "label": "ΟΚΤ",
-    "views": 8753578,
+    "views": 8761280,
     "partial": false
    },
    {
     "label": "ΝΟΕ",
-    "views": 5878905,
+    "views": 5894768,
     "partial": false
    },
    {
     "label": "ΔΕΚ",
-    "views": 4254858,
+    "views": 4571192,
     "partial": true
    }
   ],
-  "period": "Φεβ – 21 Δεκ 2026"
+  "period": "Φεβ – 22 Δεκ 2026"
  },
  "brands": [
   {
