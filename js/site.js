@@ -62,6 +62,12 @@
       if (host.classList.contains('rv')) host.addEventListener('reveal', () => countUp(el, v), { once: true });
       else countUp(el, v);
     });
+    // logos marquee (twice, for a seamless loop)
+    const logoName = Object.fromEntries(s.brands.map(b => [b.logo, b.name]));
+    const logos = s.logos.map(l => `<img src="${l}" alt="${esc(logoName[l] ? 'Λογότυπο ' + logoName[l] : 'Πελάτης της ViralBizMedia')}" loading="lazy" width="112" height="84">`).join('');
+    $('#logoTrack').innerHTML = logos + logos;
+    if (!$('#tv')) return;   // diy.html: μόνο σύνολα + λογότυπα
+
     $('#period').textContent = 'Περίοδος: ' + a.period;
     const upd = new Date(s.updated), hrs = Math.round((Date.now() - upd) / 36e5);
     $('#updated').textContent = 'Ενημέρωση: ' + (hrs < 1 ? 'μόλις τώρα' : hrs < 24 ? `πριν από ${hrs} ${hrs === 1 ? 'ώρα' : 'ώρες'}` :
@@ -77,11 +83,6 @@
     const max = Math.max(...a.months.map(m => m.views));
     $('#chart').innerHTML = a.months.map(m => `<div class="bar${m.partial ? ' partial' : ''}${m.views === max ? ' top' : ''}" title="${m.label}: ${fmt(m.views)}${m.partial ? ' (μέχρι σήμερα)' : ''}"><span>${short(m.views)}</span><i data-h="${m.views / max * 100}"></i><em>${m.label}</em></div>`).join('');
     $('.tv-chart').addEventListener('reveal', () => { $('#chart').classList.add('on'); $$('#chart i').forEach(i => i.style.height = `calc(${i.dataset.h}% - 40px)`); }, { once: true });
-
-    // logos marquee (twice, for a seamless loop)
-    const logoName = Object.fromEntries(s.brands.map(b => [b.logo, b.name]));
-    const logos = s.logos.map(l => `<img src="${l}" alt="${esc(logoName[l] ? 'Λογότυπο ' + logoName[l] : 'Πελάτης της ViralBizMedia')}" loading="lazy" width="112" height="84">`).join('');
-    $('#logoTrack').innerHTML = logos + logos;
 
     // brands
     const cats = ['Όλα', ...new Set(s.brands.map(b => b.category))];
@@ -127,8 +128,49 @@
 
   /* contact form → email (FormSubmit) */
   const FORM_ENDPOINT = 'https://formsubmit.co/ajax/viralbizmedia@gmail.com';
-  const form = $('#contactForm'), status = $('.form-status', form);
-  form.addEventListener('submit', async e => {
+
+  /* πακέτα: διακόπτης «με μοντάζ» + κουμπιά (Stripe link όταν υπάρχει, αλλιώς φόρμα) */
+  const pk = $('#packages');
+  if (pk) {
+    const setEdit = on => {
+      pk.classList.toggle('edit', on);
+      $$('.pk-toggle button', pk).forEach(b => b.setAttribute('aria-checked', String((b.dataset.edit === '1') === on)));
+      $$('.plan', pk).forEach(p => {
+        $('.plan-price b', p).textContent = '€' + (on ? p.dataset.priceEdit : p.dataset.price);
+        const old = $('.plan-next b', p); if (old) old.textContent = '€' + Math.round(1.3 * (on ? p.dataset.priceEdit : p.dataset.price)).toLocaleString('el-GR');
+        const cta = $('.plan-cta', p), link = on ? p.dataset.stripeEdit : p.dataset.stripe;
+        cta.href = link || '#contact';
+        cta.target = link ? '_blank' : '_self';
+        cta.rel = link ? 'noopener' : '';
+      });
+    };
+    $$('.pk-toggle button', pk).forEach(b => b.addEventListener('click', () => setEdit(b.dataset.edit === '1')));
+    $$('.plan-cta', pk).forEach(a => a.addEventListener('click', () => {
+      if (a.getAttribute('href') !== '#contact') return;
+      const p = a.closest('.plan'), on = pk.classList.contains('edit');
+      const msg = $('#contactForm textarea[name=message]');
+      if (msg) msg.value = `Θέλω το πακέτο ${p.dataset.videos} βίντεο τον μήνα ${on ? 'με μοντάζ' : 'χωρίς μοντάζ'} (€${on ? p.dataset.priceEdit : p.dataset.price}/μήνα + ΦΠΑ).`;
+    }));
+    $$('.plan,.pk-inc,.pk-full', pk).forEach(el => { el.classList.add('rv'); io.observe(el); });
+    setEdit(false);
+  }
+
+  /* diy.html: κουμπιά χρόνου → σημείο στο βίντεο δείγματος */
+  const smv = $('#smVideo');
+  if (smv) $$('.sm-t').forEach(b => b.addEventListener('click', () => {
+    const go = () => { smv.currentTime = +b.dataset.t; smv.play().catch(() => {}); };
+    if (smv.readyState) go(); else { smv.addEventListener('loadedmetadata', go, { once: true }); smv.load(); }
+    if (innerWidth <= 900) smv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+
+  /* ideas.html, app.html: καρτέλες στην οθόνη-παράδειγμα */
+  $$('#sys,.tabset').forEach(sys => $$('[role=tab]', sys).forEach(t => t.addEventListener('click', () => {
+    $$('[role=tab]', sys).forEach(x => x.setAttribute('aria-selected', String(x === t)));
+    $$('.sy-p', sys).forEach((el, i) => { el.hidden = i !== +t.dataset.p; });
+  })));
+
+  const form = $('#contactForm'), status = form && $('.form-status', form);
+  if (form) form.addEventListener('submit', async e => {
     e.preventDefault();
     const name = form.elements.name, phone = form.elements.phone;
     const phoneOk = phone.value.replace(/\D/g, '').length >= 10;
@@ -158,6 +200,7 @@
 
   /* χάρτης Google: μόνο με αποδοχή cookies ή αν τον ζητήσει ο επισκέπτης */
   const map = $('.map');
+  if (map) {
   const showMap = () => { if (!map.querySelector('iframe'))
     map.innerHTML = `<iframe src="${map.dataset.src}" title="Χάρτης: Θρακών 35, Βόλος" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`; };
   if (window.vbmConsent && vbmConsent.granted()) {
@@ -166,6 +209,7 @@
     map.innerHTML = '<button class="map-btn" type="button">🗺️ Εμφάνιση χάρτη<small>Φορτώνει το Google Maps</small></button>';
     map.addEventListener('click', e => { if (e.target.closest('.map-btn')) showMap(); });
     document.addEventListener('vbm:consent', showMap);
+  }
   }
 
   /* ρυθμίσεις cookies + μέτρηση επαφών */

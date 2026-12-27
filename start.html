@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Καλώς ήρθες | ViralBizMedia</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07050b">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/media/icon-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/media/icon-96.png">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+<script src="js/consent.js?v=2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=28">
+</head>
+<body>
+<header class="nav scrolled">
+  <div class="wrap nav-in" style="flex-wrap:nowrap;height:72px;padding:0">
+    <a href="index.html" class="brand" aria-label="ViralBizMedia αρχική"><img src="media/logo-alpha.webp" alt="ViralBizMedia" width="145" height="50"></a>
+    <a href="tel:+306987120074" class="btn btn-sm" style="margin-left:auto">📞 Κλήση</a>
+  </div>
+</header>
+
+<main class="start">
+  <div class="wrap narrow">
+    <div id="intro">
+      <p class="kicker">Καλώς ήρθες<span id="planTxt"></span></p>
+      <h1>Πες μας <span class="grad">ποιος είσαι.</span></h1>
+      <p class="sec-lead">Συμπλήρωσε τη φόρμα για να μελετήσουμε την επιχείρησή σου πριν μιλήσουμε. Μόνο τα πεδία με * είναι απαραίτητα.</p>
+    </div>
+    <form class="ct ct-form" id="startForm" novalidate>
+      <h2>1. Τα στοιχεία σου</h2>
+      <label>Όνομα επιχείρησης *<input name="business" required autocomplete="organization" placeholder="π.χ. Κομμωτήριο Μαρία"></label>
+      <label>Το όνομά σου *<input name="name" required autocomplete="name"></label>
+      <div class="two">
+        <label>Κινητό *<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="69..."></label>
+        <label>Πόλη<input name="city" autocomplete="address-level2"></label>
+      </div>
+      <label>Email *<input name="email" type="email" required autocomplete="email" inputmode="email"><small>Σε αυτό θα έρθει η πρόσκληση για την εφαρμογή.</small></label>
+
+      <h2>2. Τα social σου</h2>
+      <p class="hint">Όνομα λογαριασμού ή link. Άφησε κενό ό,τι δεν έχεις. Κωδικούς δεν ζητάμε ποτέ.</p>
+      <div class="two">
+        <label>Instagram<input name="instagram" autocapitalize="none" placeholder="@"></label>
+        <label>Facebook<input name="facebook" autocapitalize="none"></label>
+        <label>TikTok<input name="tiktok" autocapitalize="none" placeholder="@"></label>
+        <label>YouTube<input name="youtube" autocapitalize="none"></label>
+      </div>
+      <label>Site ή e-shop<input name="site" autocapitalize="none" inputmode="url"></label>
+
+      <h2>3. Τι ψάχνεις</h2>
+      <label>Τι κάνει η επιχείρησή σου; *<textarea name="about" rows="3" required placeholder="Δυο λόγια: τι πουλάς και σε ποιους"></textarea></label>
+      <fieldset><legend>Τι θέλεις να πετύχεις; <span class="opt">(όσα θέλεις)</span></legend><div class="chk"><label><input type="checkbox" name="goal" value="Περισσότεροι πελάτες στο μαγαζί"><span>Περισσότεροι πελάτες στο μαγαζί</span></label><label><input type="checkbox" name="goal" value="Online πωλήσεις"><span>Online πωλήσεις</span></label><label><input type="checkbox" name="goal" value="Κρατήσεις & ραντεβού"><span>Κρατήσεις & ραντεβού</span></label><label><input type="checkbox" name="goal" value="Να με μάθει ο κόσμος"><span>Να με μάθει ο κόσμος</span></label><label><input type="checkbox" name="goal" value="Να βρω προσωπικό"><span>Να βρω προσωπικό</span></label></div></fieldset>
+      <fieldset><legend>Ποιος θα είναι μπροστά στην κάμερα;</legend><div class="chk"><label><input type="radio" name="camera" value="Εγώ"><span>Εγώ</span></label><label><input type="radio" name="camera" value="Η ομάδα μου"><span>Η ομάδα μου</span></label><label><input type="radio" name="camera" value="Κανείς, μόνο ο χώρος / τα προϊόντα"><span>Κανείς, μόνο ο χώρος / τα προϊόντα</span></label><label><input type="radio" name="camera" value="Δεν ξέρω ακόμα"><span>Δεν ξέρω ακόμα</span></label></div></fieldset>
+
+      <h2>4. Πότε να μιλήσουμε;</h2>
+      <p class="hint">Διάλεξε τι σε βολεύει και σε παίρνουμε να κλείσουμε ακριβή ώρα.</p>
+      <fieldset><legend>Μέρα <span class="opt">(όσες θέλεις)</span></legend><div class="chk"><label><input type="checkbox" name="day" value="Δευτέρα"><span>Δευτέρα</span></label><label><input type="checkbox" name="day" value="Τρίτη"><span>Τρίτη</span></label><label><input type="checkbox" name="day" value="Τετάρτη"><span>Τετάρτη</span></label><label><input type="checkbox" name="day" value="Πέμπτη"><span>Πέμπτη</span></label><label><input type="checkbox" name="day" value="Παρασκευή"><span>Παρασκευή</span></label></div></fieldset>
+      <fieldset><legend>Ώρα</legend><div class="chk"><label><input type="radio" name="time" value="Πρωί"><span>Πρωί</span></label><label><input type="radio" name="time" value="Μεσημέρι"><span>Μεσημέρι</span></label><label><input type="radio" name="time" value="Απόγευμα"><span>Απόγευμα</span></label></div></fieldset>
+      <fieldset><legend>Πώς;</legend><div class="chk"><label><input type="radio" name="how" value="Τηλέφωνο"><span>Τηλέφωνο</span></label><label><input type="radio" name="how" value="Βιντεοκλήση"><span>Βιντεοκλήση</span></label></div></fieldset>
+
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Στείλε και ξεκινάμε</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <small class="muted">Χρησιμοποιούμε τα στοιχεία μόνο για τη συνεργασία μας. <a href="privacy.html">Πολιτική απορρήτου</a></small>
+    </form>
+
+    <div id="done" hidden tabindex="-1">
+      <p class="kicker">Το λάβαμε</p>
+      <h1>Ευχαριστούμε! <span class="grad">Τώρα είναι σειρά μας.</span></h1>
+      <ol class="next">
+        <li><b>Η εφαρμογή σου</b><span>Σου στέλνουμε πρόσκληση στο <em id="doneMail"></em>. Κοίτα και στα ανεπιθύμητα.</span></li>
+        <li><b>Σε μελετάμε</b><span>Βλέπουμε τα κανάλια σου, τον κλάδο σου και τι ρωτάει ο κόσμος.</span></li>
+        <li><b>Το ραντεβού μας</b><span>Σε παίρνουμε τηλέφωνο για να κλείσουμε ώρα, μέσα σε 2 εργάσιμες. Εκεί σου παρουσιάζουμε την πρότασή μας. Αν δεν συμφωνήσουμε, παίρνεις πίσω όλα τα χρήματά σου.</span></li>
+      </ol>
+      <a class="btn btn-ghost" href="index.html#brands">Δες τι κάναμε για άλλους</a>
+    </div>
+    <p class="muted sub-note">Η συνδρομή σου ανανεώνεται αυτόματα κάθε μήνα. Ακύρωση ή αλλαγή κάρτας από τη <a href="https://billing.stripe.com/p/login/aFa3cp6Vl2bD4JZ5At5Vu00" target="_blank" rel="noopener" class="portal-link">Διαχείριση συνδρομής</a>. Για ό,τι χρειαστείς: <a href="tel:+306987120074">698 712 0074</a>.</p>
+  </div>
+</main>
+<script src="js/start.js?v=1" defer></script>
+</body>
+</html>
