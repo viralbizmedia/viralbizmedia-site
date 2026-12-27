@@ -5,7 +5,6 @@
   const plan = m ? `${m[1]} βίντεο τον μήνα${m[2] ? ' + μοντάζ' : ''}` : '';
   const pay = /^cs_[A-Za-z0-9_]+$/.test(q.get('s') || '') ? q.get('s') : '';
   if (plan) $('#planTxt').textContent = ' · ' + plan;
-  const live = /(^|\.)viralbizmedia\.com$/.test(location.hostname);
   const form = $('#startForm'), status = form.querySelector('.form-status');
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -20,7 +19,6 @@
     if (v('_honey')) return;
     const btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Στέλνεται…'; status.textContent = '';
     const body = {
-      _subject: `${live ? '' : '[ΔΟΚΙΜΗ] '}🎉 Φόρμα νέου πελάτη DIY: ${v('business')}`, _template: 'table', _captcha: 'false',
       'Πακέτο': plan || 'άγνωστο (άνοιξε τη φόρμα χωρίς link πληρωμής)', 'Κωδικός πληρωμής Stripe': pay || 'δεν υπάρχει, έλεγξε στο Stripe',
       'Επιχείρηση': v('business'), 'Όνομα': v('name'), 'Τηλέφωνο': v('phone'), 'Email (για την εφαρμογή)': v('email'), 'Πόλη': v('city') || '-',
       'Instagram': v('instagram') || '-', 'Facebook': v('facebook') || '-', 'TikTok': v('tiktok') || '-', 'YouTube': v('youtube') || '-', 'Site': v('site') || '-',
@@ -28,9 +26,9 @@
       'Ραντεβού': [all('day'), v('time'), v('how')].filter(Boolean).join(' · ') || '-',
     };
     try {
-      const r = await fetch('https://formsubmit.co/ajax/viralbizmedia@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      const r = await fetch('https://viralbiz-server.tailce5ed5.ts.net/api/site-form', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'start', fields: body }) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+      if (!r.ok || !j.ok) throw new Error(j.error || r.status);
       $('#doneMail').textContent = v('email'); form.hidden = $('#intro').hidden = true; $('#done').hidden = false; scrollTo(0, 0); $('#done').focus();
     } catch (err) {
       status.className = 'form-status err';

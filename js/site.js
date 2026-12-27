@@ -126,8 +126,8 @@
   fetch('data/stats.json', { cache: 'no-cache' }).then(r => r.json()).then(render)
     .catch(err => console.error('stats.json', err));
 
-  /* contact form → email (FormSubmit) */
-  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/viralbizmedia@gmail.com';
+  /* φόρμες → ο server μας (tools/site_forms.py): αρχείο + email ομάδας */
+  const FORM_ENDPOINT = 'https://viralbiz-server.tailce5ed5.ts.net/api/site-form';
 
   /* πακέτα: διακόπτης «με μοντάζ» + κουμπιά (Stripe link όταν υπάρχει, αλλιώς φόρμα) */
   const pk = $('#packages');
@@ -182,13 +182,12 @@
     const btn = $('button', form); btn.disabled = true; btn.textContent = 'Στέλνεται…'; status.textContent = '';
     const f = new FormData(form);
     const body = {
-      _subject: `Νέο μήνυμα από το site: ${f.get('name')}`, _template: 'table', _captcha: 'false',
       'Όνομα': f.get('name'), 'Τηλέφωνο': f.get('phone'), 'Επιχείρηση': f.get('business') || '-', 'Μήνυμα': f.get('message') || '-',
     };
     try {
-      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'contact', fields: body }) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || r.status);
+      if (!r.ok || !j.ok) throw new Error(j.error || r.status);
       form.reset();
       status.className = 'form-status ok'; status.textContent = '✅ Ευχαριστούμε! Θα σε πάρουμε τηλέφωνο σύντομα.';
       window.vbmTrack && vbmTrack('form');
