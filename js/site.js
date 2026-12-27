@@ -146,13 +146,17 @@
     };
     $$('.pk-toggle button', pk).forEach(b => b.addEventListener('click', () => setEdit(b.dataset.edit === '1')));
     $$('.plan-cta', pk).forEach(a => a.addEventListener('click', () => {
-      if (a.getAttribute('href') !== '#contact') return;
       const p = a.closest('.plan'), on = pk.classList.contains('edit');
+      if (a.getAttribute('href') !== '#contact') {   // πάει στο Stripe
+        window.vbmShop && vbmShop.checkout('diy' + p.dataset.videos + (on ? 'e' : ''), +(on ? p.dataset.priceEdit : p.dataset.price));
+        return;
+      }
       const msg = $('#contactForm textarea[name=message]');
       if (msg) msg.value = `Θέλω το πακέτο ${p.dataset.videos} βίντεο τον μήνα ${on ? 'με μοντάζ' : 'χωρίς μοντάζ'} (€${on ? p.dataset.priceEdit : p.dataset.price}/μήνα + ΦΠΑ).`;
     }));
     $$('.plan,.pk-inc,.pk-full', pk).forEach(el => { el.classList.add('rv'); io.observe(el); });
     setEdit(false);
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); window.vbmShop && vbmShop.view(); } }), { threshold: 0.05 }).observe(pk);
   }
 
   /* diy.html: κουμπιά χρόνου → σημείο στο βίντεο δείγματος */
